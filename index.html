@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VALOIR // HOMME — Haute Couture Masculine • Tokyo • Paris • Milan</title>
+  <meta name="description" content="VALOIR HOMME — Ultra-luxury avant-garde menswear atelier. Architectural silhouettes, rare limited numbered editions, and raw brutalist elegance for the new generation.">
+  <meta name="keywords" content="luxury menswear, avant-garde fashion, haute couture masculine, Gen Z luxury, artisanal tailoring, Japanese wool, three.js fashion">
+
+  <!-- Editorial High-Fashion Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Film Grain Overlay Canvas -->
+  <canvas id="grain-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fluid Magnetic Cursor -->
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" aria-hidden="true"></div>
+
+  <!-- Runway Marquee Ticker -->
+  <aside class="top-ticker" aria-label="Runway Announcements">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span> AUTUMN-WINTER COUTURE EDITION 04</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> PARIS ATELIER / TOKYO FLAGSHIP / MILAN</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> RARE NUMBERED EDITIONS — ZERO MASS PRODUCTION</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> COMPLIMENTARY MONOGRAMMED CEDAR TRUNK OVER $3,000</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> 720 GSM JAPANESE WOOL • STERLING 925 HARDWARE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> AUTUMN-WINTER COUTURE EDITION 04</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> PARIS ATELIER / TOKYO FLAGSHIP / MILAN</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> RARE NUMBERED EDITIONS — ZERO MASS PRODUCTION</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> COMPLIMENTARY MONOGRAMMED CEDAR TRUNK OVER $3,000</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> 720 GSM JAPANESE WOOL • STERLING 925 HARDWARE</span>
+    </div>
+  </aside>
+
+  <!-- Master Site Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="nav-left">
+        <!-- Ambient Runway Audio Synthesizer Toggle -->
+        <button id="btn-toggle-sound" class="nav-control-btn" aria-label="Toggle atmospheric soundtrack">
+          <div class="audio-eq" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span id="sound-state-label">SOUND: OFF</span>
+        </button>
+
+        <!-- Multi-Currency Selector -->
+        <label for="currency-select" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Currency</label>
+        <select id="currency-select" class="currency-select" title="Select Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="JPY">JPY (¥)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+      </div>
+
+      <!-- Central Brand Logo -->
+      <a href="#" class="brand-logo" aria-label="VALOIR HOMME Home">
+        <span class="logo-title">VALOIR</span>
+        <span class="logo-subtitle">HOMME // ATELIER DE COUTURE</span>
+      </a>
+
+      <!-- Right Controls -->
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#atelier" class="nav-link">3D Atelier</a></li>
+          <li><a href="#collection" class="nav-link">Couture Catalog</a></li>
+          <li><a href="#lookbook" class="nav-link">Lookbook</a></li>
+          <li><a href="#manifesto" class="nav-link">Manifesto</a></li>
+          <li><button class="nav-link" data-open-concierge style="cursor:pointer;">Concierge</button></li>
+        </ul>
+
+        <!-- Luxury Cart Drawer Toggle -->
+        <button id="btn-open-cart" class="cart-toggle-btn" aria-label="Open bespoke trunk">
+          <span>Trunk</span>
+          <span id="cart-badge-count" class="cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button class="mobile-menu-btn" aria-label="Toggle navigation menu" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO EDITORIAL SHOWCASE -->
+    <section class="hero-editorial" aria-label="Haute Couture Campaign">
+      <div class="hero-grid">
+        <div class="hero-content-col">
+          <div class="edition-stamp">EDITION 04 // VOL. I</div>
+          <h1 class="hero-title">
+            Architecture<br>
+            for the Human<br>
+            <em>Silhouette.</em>
+          </h1>
+          <p class="hero-description">
+            An uncompromising antidote to ephemeral trends. Hand-tailored in Tokyo and finished in our Paris atelier from 720 GSM Japanese melton wool and hand-forged 925 sterling hardware.
+          </p>
+          <div class="hero-actions">
+            <button id="hero-acquire-btn" class="btn-primary">
+              <span>Acquire Greatcoat</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <a href="#atelier" class="btn-secondary">
+              <span>Enter 3D Atelier</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image-col">
+          <div class="editorial-frame">
+            <img src="assets/hero_model.jpg" alt="VALOIR HOMME Campaign Editorial featuring Gen Z Male Model in L'Architecte Double-Breasted Greatcoat" class="hero-master-img">
+            <div class="frame-corner-badge">PIECE 01 / 18</div>
+            <div class="frame-overlay-tag">
+              <span>L'ARCHITECTE GREATCOAT</span>
+              <span>720 GSM JAPANESE WOOL • STERLING CLASP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-spec-col">
+          <div class="spec-block">
+            <span class="spec-label">Artisanal Provenance</span>
+            <span class="spec-value">Tokyo • Paris</span>
+            <span class="spec-detail">Pattern draft by Master Hiroshi Ito; hand-assembled at Rue Saint-Honoré.</span>
+          </div>
+
+          <div class="spec-block">
+            <span class="spec-label">Textile Grade</span>
+            <span class="spec-value">Super 180s Wool</span>
+            <span class="spec-detail">Woven on 1940s vintage shuttle looms in Aichi Prefecture.</span>
+          </div>
+
+          <div class="spec-block">
+            <span class="spec-label">Valuation</span>
+            <span id="hero-main-price" class="spec-value" style="font-family:var(--font-mono);">$4,850 USD</span>
+            <span class="spec-detail" style="color:var(--accent-crimson); font-family:var(--font-mono); font-size:0.75rem;">Only 3 Pieces Remaining</span>
+          </div>
+
+          <div class="haute-seal">
+            <div class="seal-icon">V</div>
+            <div class="seal-text">
+              Guaranteed Authenticity<br>
+              NFC Microchip Embedded
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE 3D GARMENT ATELIER -->
+    <section id="atelier" class="three-atelier-section" aria-label="Interactive 3D Garment Atelier">
+      <div class="section-header">
+        <div class="section-label-group">
+          <span class="section-kicker"><span class="ticker-dot"></span> REAL-TIME WEBGL WORKSPACE</span>
+          <h2 class="section-title">The 3D Atelier</h2>
+        </div>
+        <p class="section-meta-text">
+          Drag to orbit 360°. Inspect architectural drape, simulate dynamic fabric waves, and preview bespoke material finishes.
+        </p>
+      </div>
+
+      <div class="atelier-workspace">
+        <div id="three-canvas-container" class="three-canvas-container" tabindex="0" role="region" aria-label="3D Interactive Garment Viewer">
+          <div class="three-hud-top">
+            <div class="hud-pill">
+              <span class="live-indicator"></span>
+              <span>RENDER ENGINE // 60 FPS PBR</span>
+            </div>
+            <div class="hud-pill">
+              <span>ACTIVE FINISH: <strong id="hud-current-mat" style="color:var(--accent-gold);">OBSIDIAN</strong></span>
+            </div>
+          </div>
+
+          <div class="three-hud-bottom">
+            <span class="three-instructions">DRAG TO ORBIT • SCROLL TO ZOOM • MOUSE VELOCITY REACTION</span>
+            <div class="three-hud-controls">
+              <button id="btn-toggle-autospin" class="hud-action-btn">AUTO-SPIN: ON</button>
+              <button id="btn-toggle-wireframe" class="hud-action-btn">WIREFRAME: OFF</button>
+              <button id="btn-reset-view" class="hud-action-btn">RESET VIEW</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="atelier-controls-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">L'Architecte Prototype</h3>
+            <p class="panel-subtitle">Sculptural Outerwear Geometry</p>
+          </div>
+
+          <div>
+            <div class="control-group-title">
+              <span>Material Architecture</span>
+              <span>4 Formulations</span>
+            </div>
+            <div class="material-grid">
+              <button class="material-card active" data-mat="obsidian" aria-label="Select Obsidian Melton Wool">
+                <div class="mat-color-swatch" style="background:#141418;"></div>
+                <span class="mat-name">Obsidian Wool</span>
+                <span class="mat-spec">720 GSM Melton</span>
+              </button>
+
+              <button class="material-card" data-mat="cashmere" aria-label="Select Sculpted Cashmere">
+                <div class="mat-color-swatch" style="background:#0a0a0c;"></div>
+                <span class="mat-name">Pitch Cashmere</span>
+                <span class="mat-spec">Italian Brushed</span>
+              </button>
+
+              <button class="material-card" data-mat="titanium" aria-label="Select Titanium Metallic Mesh">
+                <div class="mat-color-swatch" style="background:linear-gradient(135deg, #7a8288, #b8c0c8);"></div>
+                <span class="mat-name">Titanium Tech</span>
+                <span class="mat-spec">Metallic Weave</span>
+              </button>
+
+              <button class="material-card" data-mat="dune" aria-label="Select Dune Leather">
+                <div class="mat-color-swatch" style="background:#5a4a3a;"></div>
+                <span class="mat-name">Dune Calfskin</span>
+                <span class="mat-spec">Tuscan Full-Grain</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-group-title">
+              <span>Lighting Atmosphere</span>
+              <span>3 Presets</span>
+            </div>
+            <div class="lighting-preset-pills">
+              <button class="lighting-pill active" data-preset="noir">Studio Noir</button>
+              <button class="lighting-pill" data-preset="runway">Paris Runway</button>
+              <button class="lighting-pill" data-preset="titanium">Tokyo Neon</button>
+            </div>
+          </div>
+
+          <div class="atelier-price-box">
+            <div class="price-row">
+              <span class="spec-label">Piece Valuation</span>
+              <span id="atelier-item-price" class="current-price">$4,850</span>
+            </div>
+            <div class="price-row">
+              <span class="spec-label">Scarcity Status</span>
+              <span class="edition-status">● Limited 18 Pieces Worldwide</span>
+            </div>
+            <button id="btn-acquire-3d-piece" class="btn-primary" style="width:100%; justify-content:center;">
+              <span>Acquire This Formulation</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. HAUTE COUTURE CATALOG -->
+    <section id="collection" class="catalog-section" aria-label="Autumn-Winter Couture Catalog">
+      <div class="section-header" style="padding-top:0;">
+        <div class="section-label-group">
+          <span class="section-kicker"><span class="ticker-dot"></span> COUTURE ARCHIVE</span>
+          <h2 class="section-title">Edition 04 Catalog</h2>
+        </div>
+        <p class="section-meta-text">
+          Zero stock photography. Human-directed couture photography capturing bespoke drape, natural skin textures, and hand-forged accents.
+        </p>
+      </div>
+
+      <div class="catalog-filter-bar">
+        <ul class="filter-categories" role="tablist">
+          <li><button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All Editions (6)</button></li>
+          <li><button class="filter-tab" data-category="outerwear" role="tab" aria-selected="false">Sculpted Outerwear</button></li>
+          <li><button class="filter-tab" data-category="tailoring" role="tab" aria-selected="false">Tailoring</button></li>
+          <li><button class="filter-tab" data-category="pants" role="tab" aria-selected="false">Architectural Denim</button></li>
+          <li><button class="filter-tab" data-category="accessories" role="tab" aria-selected="false">Solid Sterling 925</button></li>
+        </ul>
+        <span class="catalog-count">NUMBERED RUNS ONLY</span>
+      </div>
+
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <!-- 4. EDITORIAL RUNWAY LOOKBOOK MOSAIC -->
+    <section id="lookbook" class="lookbook-section" aria-label="Editorial Lookbook Runway">
+      <div class="lookbook-container">
+        <div class="section-header" style="border:none; padding:0 0 24px;">
+          <div class="section-label-group">
+            <span class="section-kicker"><span class="ticker-dot"></span> RUNWAY ARCHIVE</span>
+            <h2 class="section-title">Paris Fashion Week No. IV</h2>
+          </div>
+          <p class="section-meta-text">
+            Chiaroscuro studio photography reflecting brutalist forms and fluid human kinetics.
+          </p>
+        </div>
+
+        <div class="editorial-mosaic">
+          <div class="mosaic-item tall">
+            <img src="assets/product_trench.jpg" alt="VALOIR HOMME Sculpted Leather Trench in motion" class="mosaic-img" loading="lazy">
+            <div class="mosaic-caption">
+              <div class="caption-meta">
+                <span class="caption-title">L'Ombre Sculpted Trench</span>
+                <span class="caption-sub">Look 03 // Tuscan Full-Grain Calfskin</span>
+              </div>
+              <button class="btn-secondary" style="padding:8px 16px; font-size:0.68rem;" data-quickview-id="val-03">Inspect</button>
+            </div>
+          </div>
+
+          <div class="mosaic-item standard">
+            <img src="assets/product_kimono.jpg" alt="VALOIR HOMME Monolith Wrap Kimono Blazer" class="mosaic-img" loading="lazy">
+            <div class="mosaic-caption">
+              <div class="caption-meta">
+                <span class="caption-title">Monolith Wrap Kimono</span>
+                <span class="caption-sub">Look 08 // Titanium Fastener</span>
+              </div>
+              <button class="btn-secondary" style="padding:8px 16px; font-size:0.68rem;" data-quickview-id="val-02">Inspect</button>
+            </div>
+          </div>
+
+          <div class="mosaic-item standard">
+            <img src="assets/product_bomber.jpg" alt="VALOIR HOMME Aether Technical Bomber" class="mosaic-img" loading="lazy">
+            <div class="mosaic-caption">
+              <div class="caption-meta">
+                <span class="caption-title">Aether Technical Bomber</span>
+                <span class="caption-sub">Look 14 // Molten Silk-Twill</span>
+              </div>
+              <button class="btn-secondary" style="padding:8px 16px; font-size:0.68rem;" data-quickview-id="val-04">Inspect</button>
+            </div>
+          </div>
+
+          <div class="mosaic-item standard" style="grid-column:span 2;">
+            <img src="assets/product_jewelry.jpg" alt="VALOIR HOMME Solid Sterling Silver 925 Harness" class="mosaic-img" loading="lazy">
+            <div class="mosaic-caption">
+              <div class="caption-meta">
+                <span class="caption-title">Nocturne 925 Sterling Harness</span>
+                <span class="caption-sub">Artefact 01 // Hand-Hallmarked Arezzo Italy</span>
+              </div>
+              <button class="btn-secondary" style="padding:8px 16px; font-size:0.68rem;" data-quickview-id="val-06">Inspect</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BRAND MANIFESTO -->
+    <section id="manifesto" class="manifesto-section" aria-label="Brand Philosophy">
+      <span class="manifesto-tag">THE VALOIR ETHOS</span>
+      <blockquote class="manifesto-statement">
+        "We do not design garments for seasonal discard. We forge <span>architectural armor</span> for those who refuse to dissolve into the noise of mass production."
+      </blockquote>
+
+      <div class="atelier-pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-number">01 / DISCIPLINE</span>
+          <h3 class="pillar-title">Extreme Textile Density</h3>
+          <p class="pillar-text">
+            Every roll of wool, silk, and selvedge is produced in micro-runs of under 100 meters. We reject synthetic fillers in favor of 720 GSM weight and unyielding natural structure.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <span class="pillar-number">02 / RARITY</span>
+          <h3 class="pillar-title">Hard Serial Caps</h3>
+          <p class="pillar-text">
+            When an edition of 18 or 24 pieces is allocated, the patterns are retired forever to our Tokyo vault. There are no restocks, no wholesale dilutions, and zero sales clearance.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <span class="pillar-number">03 / PROVENANCE</span>
+          <h3 class="pillar-title">NFC Cryptographic Identity</h3>
+          <p class="pillar-text">
+            An encrypted micro-chip is sewn invisibly inside every garment's internal breast pocket, permanently verifying its unique registration number on our private atelier ledger.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONCIERGE -->
+    <section class="concierge-banner-section" aria-label="Private Atelier Appointments">
+      <div class="concierge-box">
+        <div class="concierge-content">
+          <span class="edition-stamp">BY INVITATION & APPOINTMENT</span>
+          <h3>Private Atelier Consultations</h3>
+          <p>
+            Experience custom bespoke fittings, direct fabric selection with our Master Tailors, and private runway previews at our salons in Paris (Place Vendôme), Tokyo (Ginza 6), or via encrypted 1-on-1 Virtual VIP Salon.
+          </p>
+        </div>
+        <div class="concierge-action">
+          <button class="btn-primary" data-open-concierge>
+            <span>Request Private Salon</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); letter-spacing:0.12em;">
+            Response guaranteed within 2 hours by Atelier Director
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <span class="footer-logo">VALOIR</span>
+        <p class="footer-manifesto">
+          VALOIR HOMME is an independent menswear couture maison founded in Tokyo and Paris. Creating sculptural menswear for the vanguard.
+        </p>
+        <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent-gold);">
+          Registered Haute Couture House No. 784-P
+        </span>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="footer-col-title">Archive</span>
+        <ul class="footer-nav-list">
+          <li><a href="#collection">Sculpted Greatcoats</a></li>
+          <li><a href="#collection">Wrap Kimono Blazers</a></li>
+          <li><a href="#collection">Italian Leather Trenches</a></li>
+          <li><a href="#collection">Shuttle-Loomed Selvedge</a></li>
+          <li><a href="#collection">Hand-Forged 925 Jewelry</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="footer-col-title">Salons</span>
+        <ul class="footer-nav-list">
+          <li><a href="#" data-open-concierge>Paris • Place Vendôme</a></li>
+          <li><a href="#" data-open-concierge>Tokyo • Ginza 6</a></li>
+          <li><a href="#" data-open-concierge>Milan • Via Montenapoleone</a></li>
+          <li><a href="#" data-open-concierge>New York • Madison Avenue</a></li>
+          <li><a href="#" data-open-concierge>Virtual VIP Salon</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="footer-col-title">Client Care</span>
+        <ul class="footer-nav-list">
+          <li><a href="#" data-open-concierge>Armored Global Courier</a></li>
+          <li><a href="#" data-open-concierge>Bespoke Cedar Monogramming</a></li>
+          <li><a href="#" data-open-concierge>Cryptographic Certificate</a></li>
+          <li><a href="#" data-open-concierge>Lifetime Garment Care</a></li>
+          <li><a href="#" data-open-concierge>Concierge Direct Line</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 VALOIR HOMME ATELIER S.A. ALL RIGHTS RESERVED.</span>
+      <span>PARIS • TOKYO • MILAN</span>
+      <span>PRIVACY CHARTER • TERMS OF COUTURE ACQUISITION</span>
+    </div>
+  </footer>
+
+  <!-- 8. SLIDE-OVER BESPOKE TRUNK -->
+  <div id="cart-backdrop" class="cart-backdrop" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Bespoke Trunk">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Bespoke Trunk</h3>
+      <button id="btn-close-cart" class="cart-close-btn" aria-label="Close Trunk">✕ CLOSE</button>
+    </div>
+
+    <div class="cart-perks-bar">
+      <span id="cart-perks-text">Complimentary Armored Courier on orders over $3,000</span>
+    </div>
+
+    <div id="cart-drawer-body" class="cart-drawer-body">
+      <div id="cart-empty-state" class="cart-empty-state">
+        <p>Your trunk is currently empty.</p>
+        <span style="font-family:var(--font-mono); font-size:0.75rem;">Explore Edition 04 and select a piece to begin.</span>
+      </div>
+      <div id="cart-items-container"></div>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-line">
+        <span>Artisanal Subtotal</span>
+        <span id="cart-subtotal-val">$0</span>
+      </div>
+      <div class="cart-summary-line">
+        <span>Insured Global Courier</span>
+        <span style="color:var(--accent-gold);">COMPLIMENTARY</span>
+      </div>
+      <div class="cart-total-line">
+        <span>Estimated Investment</span>
+        <span id="cart-total-val">$0</span>
+      </div>
+      <button id="btn-cart-checkout" class="btn-checkout">
+        Initiate Bespoke Checkout →
+      </button>
+      <span style="text-align:center; font-family:var(--font-mono); font-size:0.62rem; color:var(--text-muted); letter-spacing:0.12em;">
+        SECURE 256-BIT ENCRYPTION • CONCIERGE ESCROW
+      </span>
+    </div>
+  </aside>
+
+  <!-- 9. QUICK VIEW MODAL -->
+  <div id="quick-view-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box" style="display:grid; grid-template-columns: 1fr 1fr; gap:32px;">
+      <button class="modal-close-btn" aria-label="Close dialog">✕ CLOSE</button>
+      <div style="aspect-ratio:3/4; overflow:hidden; border:1px solid var(--border-hairline); background:#0c0c10;">
+        <img id="modal-product-img" src="" alt="Couture Garment Inspection" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:center; gap:16px;">
+        <span id="modal-product-edition" class="edition-stamp">EDITION</span>
+        <h3 id="modal-product-title" class="product-title" style="font-size:1.8rem;">Product</h3>
+        <span id="modal-product-price" class="product-price" style="font-size:1.3rem;">$0</span>
+        <p id="modal-product-fabric" class="product-fabric-spec" style="font-size:0.75rem;"></p>
+        <p id="modal-product-details" style="font-size:0.85rem; color:var(--text-secondary); line-height:1.7;"></p>
+        <button id="modal-add-cart-btn" class="btn-primary" style="margin-top:12px; justify-content:center;">
+          <span>Acquire Piece into Trunk</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. CONCIERGE MODAL -->
+  <div id="concierge-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:560px;">
+      <button class="modal-close-btn" aria-label="Close booking">✕ CLOSE</button>
+      <span class="edition-stamp">PRIVATE SALON INQUIRY</span>
+      <h3 style="font-family:var(--font-serif); font-size:1.8rem; margin:8px 0 16px; text-transform:uppercase;">Book a Private Salon</h3>
+      <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6; margin-bottom:24px;">
+        Appointments are hosted in private suites with dedicated champagne service and tailored fitting with our Master Cutting Tailors.
+      </p>
+
+      <form id="concierge-form" style="display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <label style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:6px;">Your Name</label>
+          <input type="text" required placeholder="e.g. Lord Julian Vance" style="width:100%; padding:12px; background:var(--bg-elevated); border:1px solid var(--border-hairline); color:var(--text-primary); font-family:var(--font-body); border-radius:2px;">
+        </div>
+        <div>
+          <label style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:6px;">Private Contact (Email or WhatsApp)</label>
+          <input type="text" required placeholder="concierge@vance.com" style="width:100%; padding:12px; background:var(--bg-elevated); border:1px solid var(--border-hairline); color:var(--text-primary); font-family:var(--font-body); border-radius:2px;">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <label style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:6px;">Location</label>
+            <select style="width:100%; padding:12px; background:var(--bg-elevated); border:1px solid var(--border-hairline); color:var(--text-primary); font-family:var(--font-mono); font-size:0.75rem; border-radius:2px;">
+              <option>Paris • Place Vendôme</option>
+              <option>Tokyo • Ginza 6 Flagship</option>
+              <option>Milan • Via Montenapoleone</option>
+              <option>New York • Madison Avenue</option>
+              <option>Virtual VIP Salon (Private Link)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:6px;">Preferred Timing</label>
+            <select style="width:100%; padding:12px; background:var(--bg-elevated); border:1px solid var(--border-hairline); color:var(--text-primary); font-family:var(--font-mono); font-size:0.75rem; border-radius:2px;">
+              <option>Morning (10:00 - 13:00)</option>
+              <option>Afternoon (14:00 - 18:00)</option>
+              <option>Evening Nocturne (19:00 - 22:00)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:12px; justify-content:center;">
+          <span>Confirm Private Salon Request</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Application Modules & High-Fashion Campaign Assets -->
+  <script src="js/asset_hero.js"></script>
+  <script src="js/asset_kimono.js"></script>
+  <script src="js/asset_trench.js"></script>
+  <script src="js/asset_bomber.js"></script>
+  <script src="js/asset_denim.js"></script>
+  <script src="js/asset_jewelry.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
