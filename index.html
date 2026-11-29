@@ -93,9 +93,12 @@
   </header>
 
   <main>
-    <!-- 1. HERO EDITORIAL SHOWCASE -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- 1. HERO EDITORIAL SHOWCASE                                -->
+    <!-- ════════════════════════════════════════════════════════ -->
     <section class="hero-editorial" aria-label="Haute Couture Campaign">
       <div class="hero-grid">
+        <!-- Left: Editorial Headline & Actions -->
         <div class="hero-content-col">
           <div class="edition-stamp">EDITION 04 // VOL. I</div>
           <h1 class="hero-title">
@@ -117,6 +120,7 @@
           </div>
         </div>
 
+        <!-- Center: The Master Editorial Fashion Model -->
         <div class="hero-image-col">
           <div class="editorial-frame">
             <img src="assets/hero_model.jpg" alt="VALOIR HOMME Campaign Editorial featuring Gen Z Male Model in L'Architecte Double-Breasted Greatcoat" class="hero-master-img">
@@ -128,6 +132,7 @@
           </div>
         </div>
 
+        <!-- Right: Haute Technical Specs -->
         <div class="hero-spec-col">
           <div class="spec-block">
             <span class="spec-label">Artisanal Provenance</span>
@@ -158,7 +163,9 @@
       </div>
     </section>
 
-    <!-- 2. INTERACTIVE 3D GARMENT ATELIER -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- 2. INTERACTIVE 3D GARMENT ATELIER                         -->
+    <!-- ════════════════════════════════════════════════════════ -->
     <section id="atelier" class="three-atelier-section" aria-label="Interactive 3D Garment Atelier">
       <div class="section-header">
         <div class="section-label-group">
@@ -171,7 +178,9 @@
       </div>
 
       <div class="atelier-workspace">
+        <!-- 3D Three.js Viewport -->
         <div id="three-canvas-container" class="three-canvas-container" tabindex="0" role="region" aria-label="3D Interactive Garment Viewer">
+          <!-- Top HUD -->
           <div class="three-hud-top">
             <div class="hud-pill">
               <span class="live-indicator"></span>
@@ -182,6 +191,7 @@
             </div>
           </div>
 
+          <!-- Bottom HUD Instructions & Actions -->
           <div class="three-hud-bottom">
             <span class="three-instructions">DRAG TO ORBIT • SCROLL TO ZOOM • MOUSE VELOCITY REACTION</span>
             <div class="three-hud-controls">
@@ -192,12 +202,14 @@
           </div>
         </div>
 
+        <!-- Right Side: Atelier Customization Console -->
         <aside class="atelier-controls-panel">
           <div class="panel-header">
             <h3 class="panel-title">L'Architecte Prototype</h3>
             <p class="panel-subtitle">Sculptural Outerwear Geometry</p>
           </div>
 
+          <!-- Material Finishes -->
           <div>
             <div class="control-group-title">
               <span>Material Architecture</span>
@@ -230,6 +242,7 @@
             </div>
           </div>
 
+          <!-- Studio Lighting Presets -->
           <div>
             <div class="control-group-title">
               <span>Lighting Atmosphere</span>
@@ -242,6 +255,7 @@
             </div>
           </div>
 
+          <!-- Atelier Price & Reserve Action -->
           <div class="atelier-price-box">
             <div class="price-row">
               <span class="spec-label">Piece Valuation</span>
@@ -259,7 +273,9 @@
       </div>
     </section>
 
-    <!-- 3. HAUTE COUTURE CATALOG -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- 3. HAUTE COUTURE CATALOG (HUMAN TOUCH AI MODELS)          -->
+    <!-- ════════════════════════════════════════════════════════ -->
     <section id="collection" class="catalog-section" aria-label="Autumn-Winter Couture Catalog">
       <div class="section-header" style="padding-top:0;">
         <div class="section-label-group">
@@ -271,6 +287,7 @@
         </p>
       </div>
 
+      <!-- Category Filter Bar -->
       <div class="catalog-filter-bar">
         <ul class="filter-categories" role="tablist">
           <li><button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All Editions (6)</button></li>
@@ -282,10 +299,15 @@
         <span class="catalog-count">NUMBERED RUNS ONLY</span>
       </div>
 
-      <div id="products-grid" class="products-grid"></div>
+      <!-- Product Cards Grid (Rendered via JS with Fabric Loupe) -->
+      <div id="products-grid" class="products-grid">
+        <!-- Rendered by app.js -->
+      </div>
     </section>
 
-    <!-- 4. EDITORIAL RUNWAY LOOKBOOK MOSAIC -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- 4. EDITORIAL RUNWAY LOOKBOOK MOSAIC                       -->
+    <!-- ════════════════════════════════════════════════════════ -->
     <section id="lookbook" class="lookbook-section" aria-label="Editorial Lookbook Runway">
       <div class="lookbook-container">
         <div class="section-header" style="border:none; padding:0 0 24px;">
@@ -299,6 +321,7 @@
         </div>
 
         <div class="editorial-mosaic">
+          <!-- Tall Runway Look -->
           <div class="mosaic-item tall">
             <img src="assets/product_trench.jpg" alt="VALOIR HOMME Sculpted Leather Trench in motion" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
@@ -310,6 +333,7 @@
             </div>
           </div>
 
+          <!-- Standard Look 1 -->
           <div class="mosaic-item standard">
             <img src="assets/product_kimono.jpg" alt="VALOIR HOMME Monolith Wrap Kimono Blazer" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
@@ -321,6 +345,7 @@
             </div>
           </div>
 
+          <!-- Standard Look 2 -->
           <div class="mosaic-item standard">
             <img src="assets/product_bomber.jpg" alt="VALOIR HOMME Aether Technical Bomber" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
@@ -332,6 +357,7 @@
             </div>
           </div>
 
+          <!-- Wide Accessory Accent -->
           <div class="mosaic-item standard" style="grid-column:span 2;">
             <img src="assets/product_jewelry.jpg" alt="VALOIR HOMME Solid Sterling Silver 925 Harness" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
@@ -346,7 +372,9 @@
       </div>
     </section>
 
-    <!-- 5. BRAND MANIFESTO -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- 5. BRAND MANIFESTO & PHILOSOPHY                           -->
+    <!-- ════════════════════════════════════════════════════════ -->
     <section id="manifesto" class="manifesto-section" aria-label="Brand Philosophy">
       <span class="manifesto-tag">THE VALOIR ETHOS</span>
       <blockquote class="manifesto-statement">
@@ -380,7 +408,9 @@
       </div>
     </section>
 
-    <!-- 6. CONCIERGE -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- 6. CONCIERGE & PRIVATE APPOINTMENT CTA                    -->
+    <!-- ════════════════════════════════════════════════════════ -->
     <section class="concierge-banner-section" aria-label="Private Atelier Appointments">
       <div class="concierge-box">
         <div class="concierge-content">
@@ -403,7 +433,9 @@
     </section>
   </main>
 
-  <!-- 7. FOOTER -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 7. MASTER FOOTER ARCHITECTURE                             -->
+  <!-- ════════════════════════════════════════════════════════ -->
   <footer class="site-footer">
     <div class="footer-top">
       <div class="footer-brand-col">
@@ -457,7 +489,9 @@
     </div>
   </footer>
 
-  <!-- 8. SLIDE-OVER BESPOKE TRUNK -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 8. SLIDE-OVER BESPOKE TRUNK / CART DRAWER                 -->
+  <!-- ════════════════════════════════════════════════════════ -->
   <div id="cart-backdrop" class="cart-backdrop" aria-hidden="true"></div>
   <aside id="cart-drawer" class="cart-drawer" aria-label="Bespoke Trunk">
     <div class="cart-drawer-header">
@@ -465,18 +499,23 @@
       <button id="btn-close-cart" class="cart-close-btn" aria-label="Close Trunk">✕ CLOSE</button>
     </div>
 
+    <!-- Tiered Perks Bar -->
     <div class="cart-perks-bar">
       <span id="cart-perks-text">Complimentary Armored Courier on orders over $3,000</span>
     </div>
 
+    <!-- Drawer Body -->
     <div id="cart-drawer-body" class="cart-drawer-body">
       <div id="cart-empty-state" class="cart-empty-state">
         <p>Your trunk is currently empty.</p>
         <span style="font-family:var(--font-mono); font-size:0.75rem;">Explore Edition 04 and select a piece to begin.</span>
       </div>
-      <div id="cart-items-container"></div>
+      <div id="cart-items-container">
+        <!-- Rendered by app.js -->
+      </div>
     </div>
 
+    <!-- Drawer Footer -->
     <div class="cart-drawer-footer">
       <div class="cart-summary-line">
         <span>Artisanal Subtotal</span>
@@ -499,7 +538,9 @@
     </div>
   </aside>
 
-  <!-- 9. QUICK VIEW MODAL -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 9. QUICK VIEW CRAFTSMANSHIP INSPECTION MODAL              -->
+  <!-- ════════════════════════════════════════════════════════ -->
   <div id="quick-view-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-box" style="display:grid; grid-template-columns: 1fr 1fr; gap:32px;">
       <button class="modal-close-btn" aria-label="Close dialog">✕ CLOSE</button>
@@ -519,7 +560,9 @@
     </div>
   </div>
 
-  <!-- 10. CONCIERGE MODAL -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 10. CONCIERGE PRIVATE VIP APPOINTMENT MODAL               -->
+  <!-- ════════════════════════════════════════════════════════ -->
   <div id="concierge-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-box" style="max-width:560px;">
       <button class="modal-close-btn" aria-label="Close booking">✕ CLOSE</button>
@@ -569,12 +612,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Application Modules & High-Fashion Campaign Assets -->
-  <script src="js/asset_hero.js"></script>
-  <script src="js/asset_kimono.js"></script>
-  <script src="js/asset_trench.js"></script>
-  <script src="js/asset_bomber.js"></script>
-  <script src="js/asset_denim.js"></script>
-  <script src="js/asset_jewelry.js"></script>
+  <script src="js/assets.js"></script>
   <script src="js/three-scene.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/app.js"></script>
