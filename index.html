@@ -123,7 +123,7 @@
         <!-- Center: The Master Editorial Fashion Model -->
         <div class="hero-image-col">
           <div class="editorial-frame">
-            <img src="assets/hero_model.jpg" alt="VALOIR HOMME Campaign Editorial featuring Gen Z Male Model in L'Architecte Double-Breasted Greatcoat" class="hero-master-img">
+            <img id="hero-model-img" data-asset="hero" src="" alt="VALOIR HOMME Campaign Editorial featuring Gen Z Male Model in L'Architecte Double-Breasted Greatcoat" class="hero-master-img">
             <div class="frame-corner-badge">PIECE 01 / 18</div>
             <div class="frame-overlay-tag">
               <span>L'ARCHITECTE GREATCOAT</span>
@@ -323,7 +323,7 @@
         <div class="editorial-mosaic">
           <!-- Tall Runway Look -->
           <div class="mosaic-item tall">
-            <img src="assets/product_trench.jpg" alt="VALOIR HOMME Sculpted Leather Trench in motion" class="mosaic-img" loading="lazy">
+            <img id="mosaic-trench-img" data-asset="trench" src="" alt="VALOIR HOMME Sculpted Leather Trench in motion" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
               <div class="caption-meta">
                 <span class="caption-title">L'Ombre Sculpted Trench</span>
@@ -335,7 +335,7 @@
 
           <!-- Standard Look 1 -->
           <div class="mosaic-item standard">
-            <img src="assets/product_kimono.jpg" alt="VALOIR HOMME Monolith Wrap Kimono Blazer" class="mosaic-img" loading="lazy">
+            <img id="mosaic-kimono-img" data-asset="kimono" src="" alt="VALOIR HOMME Monolith Wrap Kimono Blazer" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
               <div class="caption-meta">
                 <span class="caption-title">Monolith Wrap Kimono</span>
@@ -347,7 +347,7 @@
 
           <!-- Standard Look 2 -->
           <div class="mosaic-item standard">
-            <img src="assets/product_bomber.jpg" alt="VALOIR HOMME Aether Technical Bomber" class="mosaic-img" loading="lazy">
+            <img id="mosaic-bomber-img" data-asset="bomber" src="" alt="VALOIR HOMME Aether Technical Bomber" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
               <div class="caption-meta">
                 <span class="caption-title">Aether Technical Bomber</span>
@@ -359,7 +359,7 @@
 
           <!-- Wide Accessory Accent -->
           <div class="mosaic-item standard" style="grid-column:span 2;">
-            <img src="assets/product_jewelry.jpg" alt="VALOIR HOMME Solid Sterling Silver 925 Harness" class="mosaic-img" loading="lazy">
+            <img id="mosaic-jewelry-img" data-asset="jewelry" src="" alt="VALOIR HOMME Solid Sterling Silver 925 Harness" class="mosaic-img" loading="lazy">
             <div class="mosaic-caption">
               <div class="caption-meta">
                 <span class="caption-title">Nocturne 925 Sterling Harness</span>
@@ -612,7 +612,31 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Application Modules & High-Fashion Campaign Assets -->
-  <script src="js/assets.js"></script>
+  <script src="js/asset_hero.js"></script>
+  <script src="js/asset_kimono.js"></script>
+  <script src="js/asset_trench.js"></script>
+  <script src="js/asset_bomber.js"></script>
+  <script src="js/asset_denim.js"></script>
+  <script src="js/asset_jewelry.js"></script>
+  <script>
+    (function hydrateImages() {
+      function apply() {
+        var A = window.VALOIR_ASSETS || {};
+        document.querySelectorAll('img[data-asset]').forEach(function(img) {
+          var k = img.getAttribute('data-asset');
+          if (A[k]) {
+            img.src = A[k];
+          }
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', apply);
+      } else {
+        apply();
+      }
+      window.addEventListener('load', apply);
+    })();
+  </script>
   <script src="js/three-scene.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/app.js"></script>
