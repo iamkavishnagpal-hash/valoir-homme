@@ -118,7 +118,7 @@
         id: product.id,
         title: product.title,
         priceUSD: product.priceUSD,
-        image: product.image,
+        image: getProductImage(product),
         edition: product.edition,
         size: size,
         quantity: 1
@@ -243,6 +243,18 @@
     }, 3200);
   }
 
+  // Dynamic image resolver ensuring base64 assets never fail
+  function getProductImage(product) {
+    const A = window.VALOIR_ASSETS || {};
+    if (product.id === 'val-01') return A.hero || product.image;
+    if (product.id === 'val-02') return A.kimono || product.image;
+    if (product.id === 'val-03') return A.trench || product.image;
+    if (product.id === 'val-04') return A.bomber || product.image;
+    if (product.id === 'val-05') return A.denim || product.image;
+    if (product.id === 'val-06') return A.jewelry || product.image;
+    return product.image;
+  }
+
   // --- 5. RENDER CATALOG CARDS WITH FABRIC LOUPE ---
   function renderProductsGrid(filter = 'all') {
     const grid = document.getElementById('products-grid');
@@ -250,10 +262,12 @@
 
     const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
 
-    grid.innerHTML = filtered.map(product => `
+    grid.innerHTML = filtered.map(product => {
+      const imgSrc = getProductImage(product);
+      return `
       <article class="product-card" data-product-id="${product.id}">
-        <div class="product-media-container" data-img-src="${product.image}">
-          <img src="${product.image}" alt="${product.title}" class="product-img" loading="lazy">
+        <div class="product-media-container" data-img-src="${imgSrc}">
+          <img src="${imgSrc}" alt="${product.title}" class="product-img" loading="lazy">
           <div class="zoom-loupe"></div>
           <div class="product-badges">
             <span class="product-badge badge-scarcity">${product.scarcity}</span>
@@ -263,7 +277,6 @@
             Inspect Craftsmanship
           </button>
         </div>
-
         <div class="product-info">
           <div class="product-header-row">
             <h3 class="product-title">${product.title}</h3>
@@ -288,7 +301,8 @@
           </button>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
 
     attachProductEvents();
   }
@@ -369,7 +383,7 @@
     let modal = document.getElementById('quick-view-modal');
     if (!modal) return;
 
-    document.getElementById('modal-product-img').src = product.image;
+    document.getElementById('modal-product-img').src = getProductImage(product);
     document.getElementById('modal-product-title').textContent = product.title;
     document.getElementById('modal-product-price').textContent = formatPrice(product.priceUSD);
     document.getElementById('modal-product-edition').textContent = product.edition;
@@ -422,6 +436,7 @@
       const len = buffer32.length;
       for (let i = 0; i < len; i++) {
         if (Math.random() < 0.08) {
+          // Subtle monochromatic grain noise
           const val = (Math.random() * 255) | 0;
           buffer32[i] = (255 << 24) | (val << 16) | (val << 8) | val;
         } else {
@@ -483,6 +498,7 @@
       console.warn('3D Garment Atelier initialisation failed:', e);
     }
 
+    // Material cards
     const matCards = document.querySelectorAll('.material-card');
     matCards.forEach(card => {
       card.addEventListener('click', () => {
@@ -492,6 +508,7 @@
         if (atelier) atelier.setMaterial(matKey);
         if (window.luxuryAudio) window.luxuryAudio.playHapticClick(1600);
 
+        // Update Atelier panel details
         const atelierPrice = document.getElementById('atelier-item-price');
         const prices = { obsidian: 4850, cashmere: 5200, titanium: 5900, dune: 6400 };
         if (atelierPrice && prices[matKey]) {
@@ -500,6 +517,7 @@
       });
     });
 
+    // Wireframe toggle
     const wireframeBtn = document.getElementById('btn-toggle-wireframe');
     if (wireframeBtn) {
       wireframeBtn.addEventListener('click', () => {
@@ -512,6 +530,7 @@
       });
     }
 
+    // Lighting preset pills
     const lightingPills = document.querySelectorAll('.lighting-pill');
     lightingPills.forEach(pill => {
       pill.addEventListener('click', () => {
@@ -523,6 +542,7 @@
       });
     });
 
+    // Reset View button
     const resetBtn = document.getElementById('btn-reset-view');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
@@ -531,6 +551,7 @@
       });
     }
 
+    // Auto rotate toggle
     const autoSpinBtn = document.getElementById('btn-toggle-autospin');
     if (autoSpinBtn) {
       autoSpinBtn.addEventListener('click', () => {
@@ -542,6 +563,7 @@
       });
     }
 
+    // "Acquire 3D Custom Prototype" button
     const acquire3DBtn = document.getElementById('btn-acquire-3d-piece');
     if (acquire3DBtn) {
       acquire3DBtn.addEventListener('click', () => {
@@ -552,6 +574,7 @@
 
   // --- 11. INITIALIZATION ON DOM READY ---
   document.addEventListener('DOMContentLoaded', () => {
+    // 1. Initialise visual effects & hydrate assets
     initFilmGrain();
     initMagneticCursor();
 
@@ -576,8 +599,10 @@
       if (el) el.src = ASSETS.jewelry;
     }
 
+    // 2. Render catalog
     renderProductsGrid('all');
 
+    // 3. Category Filter Tabs
     document.querySelectorAll('.filter-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
@@ -588,6 +613,7 @@
       });
     });
 
+    // 4. Multi-Currency Selector
     const currencySelect = document.getElementById('currency-select');
     if (currencySelect) {
       currencySelect.addEventListener('change', (e) => {
@@ -600,6 +626,7 @@
       });
     }
 
+    // 5. Sound / Ambient Runway Audio Toggle
     const soundBtn = document.getElementById('btn-toggle-sound');
     if (soundBtn) {
       soundBtn.addEventListener('click', () => {
@@ -619,6 +646,7 @@
       });
     }
 
+    // 6. Cart Drawer Toggles
     const cartToggleBtn = document.getElementById('btn-open-cart');
     const cartCloseBtn = document.getElementById('btn-close-cart');
     const cartBackdrop = document.getElementById('cart-backdrop');
@@ -626,6 +654,7 @@
     if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartDrawer);
     if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
 
+    // 7. Modals close
     document.querySelectorAll('.modal-close-btn').forEach(btn => {
       btn.addEventListener('click', closeModal);
     });
@@ -635,6 +664,7 @@
       });
     });
 
+    // 8. Concierge booking triggers
     document.querySelectorAll('[data-open-concierge]').forEach(btn => {
       btn.addEventListener('click', openConciergeModal);
     });
@@ -648,6 +678,7 @@
       });
     }
 
+    // 9. Checkout action
     const checkoutBtn = document.getElementById('btn-cart-checkout');
     if (checkoutBtn) {
       checkoutBtn.addEventListener('click', () => {
@@ -659,6 +690,7 @@
       });
     }
 
+    // 10. Hero "Explore Atelier" and "Acquire Edition"
     const heroAcquireBtn = document.getElementById('hero-acquire-btn');
     if (heroAcquireBtn) {
       heroAcquireBtn.addEventListener('click', () => {
@@ -666,6 +698,7 @@
       });
     }
 
+    // 11. Initialise 3D Atelier
     initAtelierControls();
   });
 
